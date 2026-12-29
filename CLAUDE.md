@@ -38,6 +38,7 @@ pnpm format       # oxfmtでコード整形
 
 ### Markdown拡張
 
-- GitHub Flavored Markdown (remark-gfm)
-- 数式サポート (remark-math + rehype-katex)
+- MarkdownはSätteri (`@astrojs/markdown-satteri`) で処理し、拡張は `astro.config.mjs` にプラグインとして定義
+- GitHub Flavored Markdown
+- 数式サポート (KaTeX)
 - 外部リンクは自動的に新規タブで開く
