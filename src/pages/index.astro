@@ -11,7 +11,9 @@ import { Footer } from '../components/Footer';
 import { fetchNoteArticles } from '../libs/fetchNoteArticles';
 import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
 
-const rawInternalArticles = Object.values(import.meta.glob<MarkdownInstance<Record<string, any>>>('./articles/**/*.md', { eager: true }));
+const rawInternalArticles = Object.values(
+  import.meta.glob<MarkdownInstance<Record<string, any>>>('./articles/**/*.md', { eager: true }),
+);
 const internalArticles: Article[] = rawInternalArticles.map((article) => ({
   source: 'internal',
   publishDate: new Date(article.frontmatter.publishDate),
@@ -32,7 +34,15 @@ const speakerDeckArticles = await fetchSpeakerDeckArticles();
   <body>
     <BlogHeader />
     <Container>
-      <ArticleList articles={[...internalArticles, ...yukuZennArticles, ...ubieZennArticles, ...noteArticles, ...speakerDeckArticles]} />
+      <ArticleList
+        articles={[
+          ...internalArticles,
+          ...yukuZennArticles,
+          ...ubieZennArticles,
+          ...noteArticles,
+          ...speakerDeckArticles,
+        ]}
+      />
     </Container>
     <Footer />
   </body>
