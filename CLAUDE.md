@@ -48,3 +48,4 @@ pnpm format       # oxfmtでコード整形
 - GitHub Flavored Markdown
 - 数式サポート (KaTeX)
 - 外部リンクは自動的に新規タブで開く
+- 段落内が画像だけなら `<figure>` のカードになる。画像の直後の行に `*キャプション*` と書くとキャプションが付く（Zennと同じ記法）
