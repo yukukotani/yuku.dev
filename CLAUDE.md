@@ -30,6 +30,10 @@ pnpm format       # oxfmtでコード整形
 3. **Note記事** (外部API)
    - `fetchNoteArticles()` - yukukotaniアカウントの記事を取得
 
+### 定期再デプロイ
+
+外部記事はビルド時に取得するため、`vercel.json` の `schedules.redeploy` が `api/redeploy.ts` を毎日実行し、本番を再デプロイする。Deploy HookのURLはVercelのProduction環境変数 `DEPLOY_HOOK_URL` に置く。
+
 ### 重要な実装パターン
 
 - **記事の統合**: `src/pages/index.astro`で全ソースの記事を取得し、`src/libs/timeline.ts` の `buildTimeline()` で年ごとにまとめる
