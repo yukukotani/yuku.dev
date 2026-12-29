@@ -40,11 +40,11 @@ https://github.com/yukukotani/isucon10q/commit/bec351564128d0b42766e1a146ff913ad
 
 この作業中にベンチマーカーが生えたので、New Relic エージェントを導入してベンチマークを回した。スコアは 500 弱だった。
 
-![](https://i.gyazo.com/98167e5410ee827942e388234ee66317.png)
+![](/articles/2020-09-14/most-time-consuming.png)
 
 これを見て、どうやら物件検索とイス検索が遅いらしいぞと思い、手をつけ始めた。ここから最後まで New Relic のデフォルトで表示される "Most time consuming" の結果ばかり見てここが圧倒的なボトルネックだと思っていたが、今思い返すと "Slowest average response time" をもっと見るべきだった。
 
-![](https://i.gyazo.com/5d4dd709c0ae8ef242a005b8623984b0.png)
+![](/articles/2020-09-14/slowest-average-response-time.png)
 
 これを見るとなぞって検索に手をいれる判断になったかなと思う。完全に練習不足が祟った。
 
