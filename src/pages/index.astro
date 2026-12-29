@@ -4,19 +4,10 @@ import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
 import TimelineSection from '../components/TimelineSection.astro';
 import Footer from '../components/Footer.astro';
-import { getInternalArticles } from '../libs/internalArticles';
-import { fetchYukuZennArticles, fetchUbieZennArticles } from '../libs/fetchZennArticles';
-import { fetchNoteArticles } from '../libs/fetchNoteArticles';
-import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
+import { getAllArticles } from '../libs/articles';
 import { buildTimeline } from '../libs/timeline';
 
-const timeline = buildTimeline([
-  ...(await getInternalArticles()),
-  ...(await fetchYukuZennArticles()),
-  ...(await fetchUbieZennArticles()),
-  ...(await fetchNoteArticles()),
-  ...(await fetchSpeakerDeckArticles()),
-]);
+const timeline = buildTimeline(await getAllArticles());
 ---
 
 <html lang="ja">
