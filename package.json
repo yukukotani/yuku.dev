@@ -8,26 +8,30 @@
     "format": "prettier --plugin-search-dir=. -w src"
   },
   "devDependencies": {
-    "@astrojs/preact": "^4.0.1",
-    "@astrojs/rss": "^4.0.10",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/rss": "^4.0.20",
     "@ubie/prettier-config": "^0.1.0",
-    "astro": "^5.1.1",
-    "prettier": "^3.4.2",
-    "prettier-plugin-astro": "^0.14.1",
-    "sass": "^1.83.0"
+    "astro": "^7.5.3",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sass": "^2.3.0"
   },
   "dependencies": {
-    "date-fns": "^4.1.0",
-    "katex": "^0.16.18",
+    "date-fns": "^4.4.0",
+    "katex": "catalog:",
     "node-fetch": "^3.3.2",
-    "preact": "^10.25.4",
+    "preact": "^11.3.0",
     "rehype-external-links": "^3.0.0",
     "rehype-katex": "^7.0.1",
-    "remark-gfm": "^4.0.0",
+    "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
-    "sharp": "^0.33.5"
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "volta": {
-    "node": "20.10.0"
+    "node": "24.22.1"
   }
 }

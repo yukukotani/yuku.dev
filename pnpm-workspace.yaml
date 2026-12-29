@@ -1,4 +1,10 @@
 allowBuilds:
   '@parcel/watcher': true
-  esbuild: true
   sharp: true
+
+catalog:
+  katex: ^0.19.4
+
+overrides:
+  # rehype-katex depends on katex ^0.16, whose class names do not match the katex 0.18+ stylesheet
+  rehype-katex>katex: 'catalog:'

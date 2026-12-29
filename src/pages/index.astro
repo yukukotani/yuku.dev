@@ -1,4 +1,5 @@
 ---
+import type { MarkdownInstance } from 'astro';
 // Component Imports
 import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
@@ -10,7 +11,7 @@ import { Footer } from '../components/Footer';
 import { fetchNoteArticles } from '../libs/fetchNoteArticles';
 import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
 
-const rawInternalArticles = await Astro.glob('./articles/**/*.md');
+const rawInternalArticles = Object.values(import.meta.glob<MarkdownInstance<Record<string, any>>>('./articles/**/*.md', { eager: true }));
 const internalArticles: Article[] = rawInternalArticles.map((article) => ({
   source: 'internal',
   publishDate: new Date(article.frontmatter.publishDate),

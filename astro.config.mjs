@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import preact from '@astrojs/preact';
 
 export default defineConfig({
@@ -6,7 +7,9 @@ export default defineConfig({
   integrations: [preact()],
   markdown: {
     syntaxHighlight: 'prism',
-    remarkPlugins: ['remark-gfm', 'remark-math'],
-    rehypePlugins: ['rehype-katex', ['rehype-external-links', { rel: ['noopener'], target: '_blank' }]],
+    processor: unified({
+      remarkPlugins: ['remark-gfm', 'remark-math'],
+      rehypePlugins: ['rehype-katex', ['rehype-external-links', { rel: ['noopener'], target: '_blank' }]],
+    }),
   },
 });
