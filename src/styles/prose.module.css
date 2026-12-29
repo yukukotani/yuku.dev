@@ -125,7 +125,7 @@
 
 @media (max-width: 760px) {
   .prose p:has(> img:only-child) {
-    margin-inline: -20px;
+    margin-inline: calc(var(--page-gutter) * -1);
   }
   .prose p > img:only-child {
     width: 100%;

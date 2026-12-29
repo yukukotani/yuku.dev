@@ -4,6 +4,7 @@
   --color-link: #8a4b2f;
   --color-line: rgba(0, 0, 0, 0.1);
   --color-code-bg: #f6f6f6;
+  --page-gutter: 32px;
 }
 
 *,
@@ -19,9 +20,9 @@ html {
 }
 
 body {
-  max-width: 1064px;
+  max-width: 904px;
   margin: 0 auto;
-  padding: 0 max(32px, env(safe-area-inset-right)) 0 max(32px, env(safe-area-inset-left));
+  padding: 0 max(var(--page-gutter), env(safe-area-inset-right)) 0 max(var(--page-gutter), env(safe-area-inset-left));
   background: #fff;
   color: var(--color-text);
   font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Segoe UI', 'Noto Sans JP', sans-serif;
@@ -65,7 +66,7 @@ img {
 }
 
 @media (max-width: 760px) {
-  body {
-    padding: 0 20px;
+  :root {
+    --page-gutter: 24px;
   }
 }
