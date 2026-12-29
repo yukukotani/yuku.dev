@@ -4,10 +4,10 @@ import type { MarkdownInstance } from 'astro';
 import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
 import { Article } from '../models/Article';
-import { ArticleList } from '../components/ArticleList';
-import { Container } from '../components/Container';
+import ArticleList from '../components/ArticleList.astro';
+import Container from '../components/Container.astro';
 import { fetchYukuZennArticles, fetchUbieZennArticles } from '../libs/fetchZennArticles';
-import { Footer } from '../components/Footer';
+import Footer from '../components/Footer.astro';
 import { fetchNoteArticles } from '../libs/fetchNoteArticles';
 import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
 

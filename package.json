@@ -10,14 +10,12 @@
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
-    "@astrojs/preact": "^6.1.7",
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.3",
     "oxfmt": "^0.84.0"
   },
   "dependencies": {
     "katex": "catalog:",
-    "preact": "^11.3.0",
     "rehype-external-links": "^3.0.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"

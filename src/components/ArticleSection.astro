@@ -1,0 +1,21 @@
+---
+import styles from './ArticleSection.module.css';
+
+type Props = {
+  title: string;
+  publishDate: string;
+};
+
+const { title, publishDate } = Astro.props;
+const formattedDate = new Date(publishDate).toISOString().slice(0, 10);
+---
+
+<article>
+  <div>
+    <p class={styles.date}>{formattedDate}</p>
+    <h1 class={styles.title}>{title}</h1>
+  </div>
+  <div class={styles['markdown-body']}>
+    <slot />
+  </div>
+</article>
