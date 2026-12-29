@@ -98,7 +98,7 @@
   padding: 8px 24px 8px 0;
   border-bottom: 1px solid var(--color-line);
 }
-.prose th:not([align]) {
+.prose th {
   text-align: left;
 }
 

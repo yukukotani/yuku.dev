@@ -22,3 +22,9 @@ export function getInternalArticles(): Article[] {
     }))
     .sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime());
 }
+
+export function getNeighbours(url: string | undefined): { previous?: Article; next?: Article } {
+  const articles = getInternalArticles();
+  const index = articles.findIndex((article) => article.url === url);
+  return index === -1 ? {} : { previous: articles[index + 1], next: articles[index - 1] };
+}

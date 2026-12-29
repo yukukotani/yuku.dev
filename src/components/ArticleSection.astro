@@ -1,13 +1,17 @@
 ---
+import type { Article } from '../models/Article';
+import SocialLinks from './SocialLinks.astro';
 import prose from '../styles/prose.module.css';
 import styles from './ArticleSection.module.css';
 
 type Props = {
   title: string;
   publishDate: string;
+  previous?: Article;
+  next?: Article;
 };
 
-const { title, publishDate } = Astro.props;
+const { title, publishDate, previous, next } = Astro.props;
 const formattedDate = new Date(publishDate).toISOString().slice(0, 10);
 ---
 
@@ -19,4 +23,31 @@ const formattedDate = new Date(publishDate).toISOString().slice(0, 10);
   <div class={prose.prose}>
     <slot />
   </div>
+  <aside class={styles.author}>
+    <img src="/icon.webp" alt="" width="74" height="64" />
+    <div>
+      <a href="/about" class={styles.name}>
+        Yuku Kotani
+      </a>
+      <div class={styles.links}>
+        <SocialLinks />
+      </div>
+    </div>
+  </aside>
+  {(previous || next) && (
+    <nav class={styles.neighbours} aria-label="前後の記事">
+      {previous && (
+        <a href={previous.url}>
+          <span class={styles.label}>前の記事</span>
+          {previous.title}
+        </a>
+      )}
+      {next && (
+        <a href={next.url} class={styles.next}>
+          <span class={styles.label}>次の記事</span>
+          {next.title}
+        </a>
+      )}
+    </nav>
+  )}
 </article>
