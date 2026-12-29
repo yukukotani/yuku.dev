@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pnpm dev          # 開発サーバーを起動 (http://localhost:4321)
 pnpm build        # 本番用ビルド
-pnpm format       # Prettierでコード整形
+pnpm format       # oxfmtでコード整形
 ```
 
 ## アーキテクチャ概要

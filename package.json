@@ -5,16 +5,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "format": "prettier --plugin-search-dir=. -w src"
+    "format": "oxfmt src"
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/preact": "^6.1.7",
     "@astrojs/rss": "^4.0.20",
-    "@ubie/prettier-config": "^0.1.0",
     "astro": "^7.5.3",
-    "prettier": "^3.10.3",
-    "prettier-plugin-astro": "^1.1.2",
+    "oxfmt": "^0.84.0",
     "sass": "^2.3.0"
   },
   "dependencies": {
