@@ -2,14 +2,14 @@
 title: Ubie として Twitter 投票をして webpack に $1000 寄付した
 publishDate: 2021-07-19
 layout: '../../../layouts/ArticleLayout.astro'
-ogImage: https://i.gyazo.com/b710c14ce79c33e99c5c2bd7fec67837.png
+ogImage: https://yuku.dev/articles/2021-07-19/webpack.jpg
 ---
 
 Ubie で、前回の [Babel](https://babeljs.io/) に続いて [webpack](https://webpack.js.org/) に \$1000 の寄付をした。寄付のモチベーションなどは[前回の記事](https://yuku.dev/articles/2021-05-26/donate-to-oss)にまとめたので、そちらを参照してほしい。
 
 今回は寄付のフローと振り返りをまとめる。
 
-![](https://i.gyazo.com/b710c14ce79c33e99c5c2bd7fec67837.png)
+![](/articles/2021-07-19/webpack.jpg)
 
 ## 寄付先の選定
 
@@ -21,7 +21,7 @@ Ubie で、前回の [Babel](https://babeljs.io/) に続いて [webpack](https:/
 
 投票の候補は社内で雑に募集した。インフラレイヤまで含め様々な候補が出たが、フォロワーの性質による偏りをできるだけ避けるため、JavaScript エコシステムの OSS に絞った。次回は他の分野の OSS を選出する予定。
 
-![](https://i.gyazo.com/9159e4b4e55dadb48ad3bd8865961526.png)
+![](/articles/2021-07-19/slack.png)
 
 投票の結果、Prettier と僅差で webpack に決定した。
 

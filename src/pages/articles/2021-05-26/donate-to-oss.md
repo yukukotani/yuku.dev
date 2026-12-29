@@ -2,12 +2,12 @@
 title: Ubie がスタートアップだからこそ OSS に寄付をする理由
 publishDate: 2021-05-26
 layout: '../../../layouts/ArticleLayout.astro'
-ogImage: https://i.gyazo.com/2b2029e74fd7870cfcf8b0c3288adbba.png
+ogImage: https://yuku.dev/articles/2021-05-26/babel.jpg
 ---
 
 いま働いている Ubie で OSS に寄付していくことを決め、まず手始めに JavaScript トランスパイラの [Babel](https://babeljs.io/) に$500 の寄付を行いました。日本のスタートアップが OSS に寄付をするのはまだあまり目にしないため、Ubie がスタートアップだからこそ OSS に寄付しようと考えた理由をご紹介します。
 
-![](https://i.gyazo.com/2b2029e74fd7870cfcf8b0c3288adbba.png)
+![](/articles/2021-05-26/babel.jpg)
 
 ## スタートアップにこそ OSS が必要
 
@@ -33,13 +33,13 @@ Ubie もまさにそうで、業務の副産物をオープンにしたり、個
 
 今でも Babel リポジトリには約 600 個もの Opened Issue があり、開発が追いついていない状況です。ここからさらにメンテナが減ってしまうと、新しい言語機能への追従なども難しくなるのではないでしょうか。
 
-![](https://i.gyazo.com/d0e3fc888451b75cde58197953add49f.png)
+![](/articles/2021-05-26/babel-issues.png)
 
 Ubie ではほぼ全てのプロダクトを Web アプリとして実装しており、当然 Babel がビルドツールチェインに欠かせないものとなっています。Babel の開発が止まると、ECMAScript や TypeScript の更新に置いていかれるなど、今まで通りのプロダクト開発はできなくなるでしょう。
 
 Babel の記事を読んですぐに、エンジニアメンバーに危機感の共有と寄付の相談をしたところ、スムーズに理解が得られ、なるべく早くどんどんやろうということになりました。
 
-![](https://i.gyazo.com/0fd532becc545ea4f00e98400cb97a89.png)
+![](/articles/2021-05-26/slack.png)
 
 しかし、大きめの金額だとどうしても承認などのプロセスが必要になってしまいます。そのため、ひとまず善は急げということで、個人の裁量で即座に投じることのできる額として、決して多くはありませんが $500 を寄付しました。寄付作業は [Open Collective](https://opencollective.com/babel) を通して 5 分もかからずにできました。今後の寄付先の選定方法や金額、タイミングなどはこれから設計して継続していこうと考えています。
 
