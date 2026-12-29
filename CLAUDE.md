@@ -35,8 +35,8 @@ pnpm format       # oxfmtでコード整形
 
 ### 重要な実装パターン
 
-- **記事の統合**: `src/pages/index.astro`で全ソースの記事を取得し、`src/libs/timeline.ts` の `buildTimeline()` で年ごとにまとめる
-- **内部記事の一覧**: `src/libs/internalArticles.ts` をトップ、RSS、前後の記事リンクで共有する
+- **記事の統合**: `src/libs/articles.ts` の `getAllArticles()` が全ソースの記事を新しい順に返し、トップとRSSで共有する。トップは `src/libs/timeline.ts` の `buildTimeline()` で年ごとにまとめる
+- **内部記事の一覧**: `src/libs/internalArticles.ts` が一覧と前後の記事リンクを返す
 - **日付ベースURL**: 内部記事は `/articles/YYYY-MM-DD/slug` 形式
 - **微分積分ノート**: `src/content/calculus-2024/` も内部記事と同じくContent Collectionsで管理する。トップとRSSには載せない
 - **スタイリング**: CSS Modules (`*.module.css`) でコンポーネントごとにスコープ化。記事本文のスタイルは `src/styles/prose.module.css`

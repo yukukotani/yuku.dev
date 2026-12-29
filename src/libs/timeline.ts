@@ -7,8 +7,7 @@ export type TimelineYear = {
 };
 
 export function buildTimeline(articles: readonly Article[]): TimelineYear[] {
-  const sorted = [...articles].sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime());
-  const byYear = Map.groupBy(sorted, (article) => article.publishDate.getUTCFullYear());
+  const byYear = Map.groupBy(articles, (article) => article.publishDate.getUTCFullYear());
 
   return [...byYear].map(([year, inYear]) => {
     const retrospective = inYear.find((article) => article.isRetrospective);

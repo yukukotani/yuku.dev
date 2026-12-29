@@ -1,8 +1,8 @@
 import rss from '@astrojs/rss';
-import { getInternalArticles } from '../libs/internalArticles';
+import { getAllArticles } from '../libs/articles';
 
 export const GET = async () => {
-  const articles = await getInternalArticles();
+  const articles = await getAllArticles();
   return rss({
     title: 'こたにゆうくのブログ',
     description: 'こたにゆうくのブログ',
