@@ -19,7 +19,8 @@
   font-size: 14px;
 }
 .nav a {
-  padding: 6px 0;
+  margin: 0 -9px;
+  padding: 6px 9px;
   transition: color 0.15s;
 }
 .nav a:hover {

@@ -31,7 +31,8 @@
   font-size: 14px;
 }
 .links a {
-  padding: 6px 0;
+  margin: 0 -8px;
+  padding: 6px 8px;
   transition: color 0.15s;
 }
 
