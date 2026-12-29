@@ -22,6 +22,30 @@ const externalLinks = {
   },
 };
 
+const isBlank = (node) => (node.type === 'text' && !node.value.trim()) || node.tagName === 'br';
+
+const figures = {
+  name: 'figures',
+  element: {
+    filter: ['p'],
+    visit(node, ctx) {
+      const result = [];
+      for (const child of node.children) {
+        if (isBlank(child)) continue;
+        const figure = result.at(-1);
+        if (child.tagName === 'img') {
+          result.push({ type: 'element', tagName: 'figure', properties: {}, children: [child] });
+        } else if (child.tagName === 'em' && figure?.children.length === 1) {
+          figure.children.push({ ...child, tagName: 'figcaption' });
+        } else {
+          return;
+        }
+      }
+      if (result.length > 0) ctx.replaceNode(node, result);
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://yuku.dev',
   markdown: {
@@ -29,7 +53,7 @@ export default defineConfig({
     processor: satteri({
       features: { math: true },
       mdastPlugins: [math],
-      hastPlugins: [externalLinks],
+      hastPlugins: [figures, externalLinks],
     }),
   },
 });
