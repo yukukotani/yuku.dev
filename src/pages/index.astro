@@ -1,29 +1,22 @@
 ---
-import type { MarkdownInstance } from 'astro';
 // Component Imports
 import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
-import { Article } from '../models/Article';
-import ArticleList from '../components/ArticleList.astro';
-import Container from '../components/Container.astro';
-import { fetchYukuZennArticles, fetchUbieZennArticles } from '../libs/fetchZennArticles';
+import TimelineSection from '../components/TimelineSection.astro';
 import Footer from '../components/Footer.astro';
+import { getInternalArticles } from '../libs/internalArticles';
+import { fetchYukuZennArticles, fetchUbieZennArticles } from '../libs/fetchZennArticles';
 import { fetchNoteArticles } from '../libs/fetchNoteArticles';
 import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
+import { buildTimeline } from '../libs/timeline';
 
-const rawInternalArticles = Object.values(
-  import.meta.glob<MarkdownInstance<Record<string, any>>>('./articles/**/*.md', { eager: true }),
-);
-const internalArticles: Article[] = rawInternalArticles.map((article) => ({
-  source: 'internal',
-  publishDate: new Date(article.frontmatter.publishDate),
-  title: article.frontmatter.title as string,
-  url: article.url as string,
-}));
-const yukuZennArticles = await fetchYukuZennArticles();
-const ubieZennArticles = await fetchUbieZennArticles();
-const noteArticles = await fetchNoteArticles();
-const speakerDeckArticles = await fetchSpeakerDeckArticles();
+const timeline = buildTimeline([
+  ...getInternalArticles(),
+  ...(await fetchYukuZennArticles()),
+  ...(await fetchUbieZennArticles()),
+  ...(await fetchNoteArticles()),
+  ...(await fetchSpeakerDeckArticles()),
+]);
 ---
 
 <html lang="ja">
@@ -33,17 +26,11 @@ const speakerDeckArticles = await fetchSpeakerDeckArticles();
 
   <body>
     <BlogHeader />
-    <Container>
-      <ArticleList
-        articles={[
-          ...internalArticles,
-          ...yukuZennArticles,
-          ...ubieZennArticles,
-          ...noteArticles,
-          ...speakerDeckArticles,
-        ]}
-      />
-    </Container>
+    <main>
+      {timeline.map((year) => (
+        <TimelineSection {...year} />
+      ))}
+    </main>
     <Footer />
   </body>
 </html>

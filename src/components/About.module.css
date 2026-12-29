@@ -1,20 +1,94 @@
-@import '../styles/github.css';
-
-.icons {
-  display: flex;
-  gap: 16px;
-}
-.icons img {
-  width: 128px;
-  height: 128px;
-  border-radius: 64px;
-  object-fit: cover;
-  margin-bottom: 20px;
+.profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 22px;
+  margin-bottom: 56px;
 }
 
-.markdown-body {
-  line-height: 1.7;
+.photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
 }
-.markdown-body pre {
-  background-color: #2b2b2b;
+
+.name {
+  font-size: 26px;
+}
+
+.email {
+  margin-top: 2px;
+  color: var(--color-gray);
+}
+
+.career li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  column-gap: 40px;
+  align-items: baseline;
+  padding-bottom: 24px;
+}
+.career li::before,
+.career li:not(:last-child)::after {
+  position: absolute;
+  left: 120px;
+  content: '';
+}
+.career li::before {
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--color-link);
+}
+.career li:not(:last-child)::after {
+  top: 22px;
+  bottom: -5px;
+  width: 1px;
+  background: var(--color-line);
+}
+.career p {
+  font-size: 17px;
+}
+.career a {
+  color: var(--color-link);
+}
+.career a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.period {
+  white-space: nowrap;
+  color: var(--color-gray);
+  font-size: 14px;
+}
+
+.role {
+  display: block;
+  color: var(--color-gray);
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .profile {
+    column-gap: 18px;
+    margin-bottom: 44px;
+  }
+  .career li {
+    column-gap: 28px;
+  }
+  .career li::before,
+  .career li:not(:last-child)::after {
+    left: 118px;
+  }
+  .photo {
+    width: 80px;
+    height: 80px;
+  }
+  .name {
+    font-size: 24px;
+  }
 }

@@ -1,29 +1,29 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
-import Container from '../components/Container.astro';
 import ArticleSection from '../components/ArticleSection.astro';
 import Footer from '../components/Footer.astro';
+import { getNeighbours } from '../libs/internalArticles';
 import 'katex/dist/katex.min.css';
 
 const { content } = Astro.props;
 
 const { title, publishDate, url, ogImage, description } = content;
+const { previous, next } = getNeighbours(url);
 ---
 
 <html lang="ja">
   <head>
     <BaseHead title={title} url={Astro.url.toString()} ogImage={ogImage} description={description} />
-    <link rel="stylesheet" href="https://cdn.skypack.dev/prism-themes/themes/prism-darcula.css" />
   </head>
 
   <body>
     <BlogHeader />
-    <Container>
-      <ArticleSection title={title} publishDate={publishDate}>
+    <main>
+      <ArticleSection title={title} publishDate={publishDate} previous={previous} next={next}>
         <slot />
       </ArticleSection>
-    </Container>
+    </main>
     <Footer />
   </body>
 </html>

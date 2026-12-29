@@ -1,0 +1,106 @@
+.section {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 56px;
+  margin-bottom: 112px;
+}
+
+.side {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+}
+
+.year {
+  font-size: 56px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.retrospective {
+  display: block;
+  margin-top: 24px;
+  color: var(--color-gray);
+  font-size: 13px;
+  transition: color 0.15s;
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+  border-radius: 4px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 56px 1fr 14px;
+  align-items: baseline;
+  padding: 9px 0;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.date {
+  color: var(--color-gray);
+  font-size: 14px;
+}
+
+.title {
+  padding-right: 16px;
+  transition: color 0.15s;
+}
+
+.icon {
+  position: relative;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  color: #a3a3a3;
+}
+
+.retrospective:hover,
+.item:hover .title {
+  color: var(--color-link);
+}
+
+@media (max-width: 760px) {
+  .section {
+    display: block;
+    margin-bottom: 56px;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .year {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 12px 0 10px;
+    background: #fff;
+    font-size: 44px;
+  }
+
+  .retrospective {
+    margin: 6px 0 12px;
+    color: var(--color-link);
+    font-size: 14px;
+  }
+
+  .cover {
+    margin-bottom: 8px;
+  }
+
+  .item {
+    grid-template-columns: 52px 1fr 14px;
+    padding: 8px 0;
+    scroll-margin-top: 72px;
+  }
+
+  .date {
+    font-size: 13px;
+  }
+}

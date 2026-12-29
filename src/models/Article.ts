@@ -5,4 +5,6 @@ export type Article = {
   publishDate: Date;
   url: string;
   title: string;
+  isRetrospective?: boolean;
+  cover?: { src: string; alt: string };
 };

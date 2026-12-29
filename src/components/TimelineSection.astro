@@ -1,0 +1,56 @@
+---
+import type { TimelineYear } from '../libs/timeline';
+import NoteIcon from './NoteIcon.astro';
+import SpeakerDeckIcon from './SpeakerDeckIcon.astro';
+import ZennIcon from './ZennIcon.astro';
+import styles from './TimelineSection.module.css';
+
+type Props = TimelineYear;
+
+const { year, retrospective, articles } = Astro.props;
+const icons = { internal: undefined, zenn: ZennIcon, note: NoteIcon, speakerdeck: SpeakerDeckIcon };
+---
+
+<section class={styles.section}>
+  <div class={styles.side}>
+    <h2 class={styles.year}>{year}</h2>
+    {retrospective && (
+      <a href={retrospective.url} class={styles.retrospective}>
+        {retrospective.cover && (
+          <img
+            src={retrospective.cover.src}
+            alt={retrospective.cover.alt}
+            width="1104"
+            height="736"
+            loading="lazy"
+            class={styles.cover}
+          />
+        )}
+        <span>{year}年の振り返り</span>
+      </a>
+    )}
+  </div>
+  <ol>
+    {articles.map(({ source, publishDate, url, title }) => {
+      const date = publishDate.toISOString().slice(0, 10);
+      const isExternal = source !== 'internal';
+      const Icon = icons[source];
+      return (
+        <li>
+          <a
+            href={url}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener' : undefined}
+            class={styles.item}
+          >
+            <time datetime={date} class={styles.date}>
+              {date.slice(5)}
+            </time>
+            <span class={styles.title}>{title}</span>
+            {Icon && <Icon class={styles.icon} />}
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+</section>

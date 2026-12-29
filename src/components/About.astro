@@ -1,58 +1,38 @@
 ---
+import ProfileLinks from './ProfileLinks.astro';
 import styles from './About.module.css';
+
+const career = [
+  { period: '2019 – Present', name: 'Ubie, Inc.', url: 'https://ubie.app', role: 'CTO' },
+  { period: '2019 – 2025', name: 'Univ. of Tsukuba', role: "Bachelor's in Computer Science" },
+  { period: '2018 – 2019', name: 'Everforth', url: 'https://everforth.co.jp/', role: 'Software Engineer (Freelance)' },
+];
 ---
 
 <article>
-  <div>
-    <h1 class={styles.title}>About me</h1>
+  <div class={styles.profile}>
+    <img src="/yuku.webp" alt="Yuku Kotaniの写真" width="320" height="320" class={styles.photo} />
+    <div>
+      <h1 class={styles.name}>Yuku Kotani</h1>
+      <p class={styles.email}>yukukotani[at]gmail.com</p>
+      <ProfileLinks />
+    </div>
   </div>
-  <div class={styles.icons}>
-    <picture>
-      <source type="image/webp" srcset="/icon.webp" />
-      <img src="/icon.png" class="icon" alt="yuku's icon" />
-    </picture>
-    <picture>
-      <source type="image/webp" srcset="/yuku.webp" />
-      <img src="/yuku.png" class="icon" alt="yuku's icon" />
-    </picture>
-  </div>
-  <div class={styles['markdown-body']}>
-    <h4>名前</h4>
-    <span>小谷 優空 / Yuku Kotani</span>
-    <h4>連絡先</h4>
-    <ul>
+  <ol class={styles.career} aria-label="経歴">
+    {career.map(({ period, name, url, role }) => (
       <li>
-        Twitter:{' '}
-        <a href="https://twitter.com/yukukotani" target="_blank" rel="noopener">
-          @yukukotani
-        </a>
-      </li>
-      <li>
-        GitHub:{' '}
-        <a href="https://github.com/yukukotani" target="_blank" rel="noopener">
-          @yukukotani
-        </a>
-      </li>
-      <li>Email: yukukotani[at]gmail.com</li>
-    </ul>
-    <h4>仕事・所属</h4>
-    <ul>
-      <li>
-        <span>CTO at Ubie, Inc.</span>
-        <ul>
-          <li>
-            <a href="https://ubie.app" target="_blank" rel="noopener">
-              症状検索エンジン「ユビー」
+        <span class={styles.period}>{period}</span>
+        <p>
+          {url ? (
+            <a href={url} target="_blank" rel="noopener">
+              {name}
             </a>
-          </li>
-          <li>
-            <a href="https://ubiehealth.com" target="_blank" rel="noopener">
-              Ubie AI Symptom Checker
-            </a>
-          </li>
-        </ul>
+          ) : (
+            name
+          )}
+          <span class={styles.role}>{role}</span>
+        </p>
       </li>
-      <li>Technical Adviser at SALESCORE, Inc.</li>
-    </ul>
-  </div>
+    ))}
+  </ol>
 </article>

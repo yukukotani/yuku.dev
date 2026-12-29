@@ -1,0 +1,38 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 56px 0 48px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  margin-top: 4px;
+  color: var(--color-gray);
+  font-size: 14px;
+}
+.nav a {
+  margin: 0 -9px;
+  padding: 6px 9px;
+  transition: color 0.15s;
+}
+.nav a:hover {
+  color: var(--color-link);
+}
+
+@media (max-width: 760px) {
+  .header {
+    padding: 24px 0 36px;
+  }
+  .icon {
+    width: 56px;
+    height: auto;
+  }
+}
