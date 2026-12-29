@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 pnpm dev          # 開発サーバーを起動 (http://localhost:4321)
 pnpm build        # 本番用ビルド
-pnpm format       # Prettierでコード整形
+pnpm format       # oxfmtでコード整形
 ```
 
 ## アーキテクチャ概要
@@ -34,10 +34,11 @@ pnpm format       # Prettierでコード整形
 - **記事の統合**: `src/pages/index.astro`で全ソースの記事を取得し、日付順にソート
 - **日付ベースURL**: 内部記事は `/articles/YYYY-MM-DD/slug` 形式
 - **Content Collections**: 微分積分ノート (`src/content/calculus-2024/`) はAstroのContent Collections機能を使用
-- **スタイリング**: CSS Modules (`*.module.scss`) でコンポーネントごとにスコープ化
+- **スタイリング**: CSS Modules (`*.module.css`) でコンポーネントごとにスコープ化
 
 ### Markdown拡張
 
-- GitHub Flavored Markdown (remark-gfm)
-- 数式サポート (remark-math + rehype-katex)
+- MarkdownはSätteri (`@astrojs/markdown-satteri`) で処理し、拡張は `astro.config.mjs` にプラグインとして定義
+- GitHub Flavored Markdown
+- 数式サポート (KaTeX)
 - 外部リンクは自動的に新規タブで開く

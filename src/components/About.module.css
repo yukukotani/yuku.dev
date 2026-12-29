@@ -1,0 +1,20 @@
+@import '../styles/github.css';
+
+.icons {
+  display: flex;
+  gap: 16px;
+}
+.icons img {
+  width: 128px;
+  height: 128px;
+  border-radius: 64px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.markdown-body {
+  line-height: 1.7;
+}
+.markdown-body pre {
+  background-color: #2b2b2b;
+}

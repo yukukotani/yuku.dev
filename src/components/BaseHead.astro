@@ -1,5 +1,5 @@
 ---
-import '../styles/global.scss';
+import '../styles/global.css';
 
 export interface Props {
   title?: string;
@@ -40,11 +40,9 @@ const fullDescription = description || 'こたにゆうくのブログ';
 <link rel="stylesheet" href="https://unpkg.com/modern-css-reset@1.4.0/dist/reset.min.css" />
 
 <!-- Analytics -->
-{
-  process.env.VERCEL_ENV === 'production' ? (
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=G-Y6GFJZCCEN`} />
-  ) : null
-}
+{process.env.VERCEL_ENV === 'production' ? (
+  <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=G-Y6GFJZCCEN`} />
+) : null}
 <script is:inline define:vars={{ isProd: process.env.VERCEL_ENV === 'production' }}>
   window.dataLayer = window.dataLayer || [];
   function gtag() {

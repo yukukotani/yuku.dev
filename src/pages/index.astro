@@ -1,16 +1,19 @@
 ---
+import type { MarkdownInstance } from 'astro';
 // Component Imports
 import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
 import { Article } from '../models/Article';
-import { ArticleList } from '../components/ArticleList';
-import { Container } from '../components/Container';
+import ArticleList from '../components/ArticleList.astro';
+import Container from '../components/Container.astro';
 import { fetchYukuZennArticles, fetchUbieZennArticles } from '../libs/fetchZennArticles';
-import { Footer } from '../components/Footer';
+import Footer from '../components/Footer.astro';
 import { fetchNoteArticles } from '../libs/fetchNoteArticles';
 import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
 
-const rawInternalArticles = await Astro.glob('./articles/**/*.md');
+const rawInternalArticles = Object.values(
+  import.meta.glob<MarkdownInstance<Record<string, any>>>('./articles/**/*.md', { eager: true }),
+);
 const internalArticles: Article[] = rawInternalArticles.map((article) => ({
   source: 'internal',
   publishDate: new Date(article.frontmatter.publishDate),
@@ -31,7 +34,15 @@ const speakerDeckArticles = await fetchSpeakerDeckArticles();
   <body>
     <BlogHeader />
     <Container>
-      <ArticleList articles={[...internalArticles, ...yukuZennArticles, ...ubieZennArticles, ...noteArticles, ...speakerDeckArticles]} />
+      <ArticleList
+        articles={[
+          ...internalArticles,
+          ...yukuZennArticles,
+          ...ubieZennArticles,
+          ...noteArticles,
+          ...speakerDeckArticles,
+        ]}
+      />
     </Container>
     <Footer />
   </body>

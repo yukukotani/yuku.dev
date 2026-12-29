@@ -1,0 +1,28 @@
+.article {
+  padding: 6px 0;
+}
+.article .attribute {
+  display: flex;
+  align-items: center;
+}
+.article .date {
+  font-size: 14px;
+  color: var(--color-gray);
+}
+.article .zenn {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+.article .note {
+  display: flex;
+  align-items: center;
+}
+.article .speakerdeck {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+.article .title {
+  font-size: 16px;
+}

@@ -18,8 +18,7 @@ body {
 a {
   text-decoration: none;
   color: var(--color-link);
-
-  &:hover {
-    text-decoration: underline;
-  }
+}
+a:hover {
+  text-decoration: underline;
 }

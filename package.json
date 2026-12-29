@@ -2,35 +2,22 @@
   "name": "yuku.dev",
   "version": "0.0.1",
   "private": true,
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "format": "prettier --plugin-search-dir=. -w src"
+    "format": "oxfmt src"
   },
   "devDependencies": {
-    "@astrojs/preact": "^4.0.1",
-    "@astrojs/rss": "^4.0.10",
-    "@types/node-fetch": "^2.6.12",
-    "@ubie/prettier-config": "^0.1.0",
-    "astro": "^5.1.1",
-    "prettier": "^3.4.2",
-    "prettier-plugin-astro": "^0.14.1",
-    "sass": "^1.83.0"
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.5.3",
+    "oxfmt": "^0.84.0"
   },
   "dependencies": {
-    "date-fns": "^4.1.0",
-    "github-markdown-css": "^5.8.1",
-    "katex": "^0.16.18",
-    "node-fetch": "^3.3.2",
-    "preact": "^10.25.4",
-    "rehype-external-links": "^3.0.0",
-    "rehype-katex": "^7.0.1",
-    "remark-external-links": "^10.0.0",
-    "remark-gfm": "^4.0.0",
-    "remark-math": "^6.0.0",
-    "sharp": "^0.33.5"
+    "katex": "^0.19.4"
   },
   "volta": {
-    "node": "20.10.0"
+    "node": "24.22.1"
   }
 }
