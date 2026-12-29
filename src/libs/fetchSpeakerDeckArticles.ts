@@ -2,6 +2,10 @@ import type { Article } from '../models/Article';
 
 export async function fetchSpeakerDeckArticles(): Promise<Article[]> {
   const res = await fetch('https://speakerdeck.com/yukukotani.rss');
+  // An error page parses to zero items, which would publish the site without the slides.
+  if (!res.ok) {
+    throw new Error(`Failed to fetch Speaker Deck articles: ${res.status}`);
+  }
   const xmlText = await res.text();
 
   // Simple RSS parsing using regex (for basic implementation)
