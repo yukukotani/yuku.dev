@@ -1,19 +1,12 @@
 import rss from '@astrojs/rss';
-
-const rawInternalArticles = Object.values(import.meta.glob('./articles/**/*.md', { eager: true }));
-const internalArticles: Parameters<typeof rss>[0]['items'] = rawInternalArticles.map((article: any) => ({
-  pubDate: new Date(article.frontmatter.publishDate),
-  title: article.frontmatter.title,
-  link: article.url,
-}));
-const sortedArticles = internalArticles.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
+import { getInternalArticles } from '../libs/internalArticles';
 
 export const GET = () => {
   return rss({
     title: 'こたにゆうくのブログ',
     description: 'こたにゆうくのブログ',
     site: import.meta.env.SITE,
-    items: sortedArticles,
+    items: getInternalArticles().map(({ publishDate, title, url }) => ({ pubDate: publishDate, title, link: url })),
     customData: `<language>ja-jp</language>`,
   });
 };
