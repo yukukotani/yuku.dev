@@ -1,0 +1,21 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getNeighbours } from '../../libs/internalArticles';
+
+type Props = { entry: CollectionEntry<'articles'> };
+
+export const getStaticPaths = (async () => {
+  const entries = await getCollection('articles');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { previous, next } = await getNeighbours(entry);
+---
+
+<ArticleLayout content={entry.data} previous={previous} next={next}>
+  <Content />
+</ArticleLayout>

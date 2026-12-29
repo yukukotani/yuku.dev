@@ -11,7 +11,7 @@ import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
 import { buildTimeline } from '../libs/timeline';
 
 const timeline = buildTimeline([
-  ...getInternalArticles(),
+  ...(await getInternalArticles()),
   ...(await fetchYukuZennArticles()),
   ...(await fetchUbieZennArticles()),
   ...(await fetchNoteArticles()),

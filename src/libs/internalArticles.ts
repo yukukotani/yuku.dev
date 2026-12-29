@@ -1,30 +1,27 @@
-import type { MarkdownInstance } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Article } from '../models/Article';
 
-type Frontmatter = {
-  title: string;
-  publishDate: string;
-  retrospective?: boolean;
-  cover?: string;
-  coverAlt?: string;
-};
-
-export function getInternalArticles(): Article[] {
-  const files = import.meta.glob<MarkdownInstance<Frontmatter>>('../pages/articles/**/*.md', { eager: true });
-  return Object.values(files)
-    .map(({ frontmatter, url }) => ({
-      source: 'internal' as const,
-      publishDate: new Date(frontmatter.publishDate),
-      title: frontmatter.title,
-      url: url as string,
-      isRetrospective: frontmatter.retrospective,
-      cover: frontmatter.cover ? { src: frontmatter.cover, alt: frontmatter.coverAlt ?? '' } : undefined,
-    }))
-    .sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime());
+function toArticle({ id, data }: CollectionEntry<'articles'>): Article {
+  return {
+    source: 'internal',
+    publishDate: data.publishDate,
+    title: data.title,
+    url: `/articles/${id}`,
+    isRetrospective: data.retrospective,
+    cover: data.cover ? { src: data.cover, alt: data.coverAlt ?? '' } : undefined,
+  };
 }
 
-export function getNeighbours(url: string | undefined): { previous?: Article; next?: Article } {
-  const articles = getInternalArticles();
+export async function getInternalArticles(): Promise<Article[]> {
+  const entries = await getCollection('articles');
+  return entries.map(toArticle).sort((a, b) => b.publishDate.getTime() - a.publishDate.getTime());
+}
+
+export async function getNeighbours(
+  entry: CollectionEntry<'articles'>,
+): Promise<{ previous?: Article; next?: Article }> {
+  const articles = await getInternalArticles();
+  const { url } = toArticle(entry);
   const index = articles.findIndex((article) => article.url === url);
-  return index === -1 ? {} : { previous: articles[index + 1], next: articles[index - 1] };
+  return { previous: articles[index + 1], next: articles[index - 1] };
 }

@@ -1,7 +1,6 @@
 ---
 title: Ubie として Twitter 投票をして webpack に $1000 寄付した
 publishDate: 2021-07-19
-layout: '../../../layouts/ArticleLayout.astro'
 ogImage: https://yuku.dev/articles/2021-07-19/webpack.jpg
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: JavaScript の Bind Operator プロポーザルが復活した
 publishDate: 2021-11-11
-layout: '../../../layouts/ArticleLayout.astro'
 ---
 
 10 月 の TC39 Meeting で [Bind-this operator](https://github.com/tc39/proposal-bind-this) が提案された。これは 4 年前から Stage 0 で止まっている [Bind operator](https://github.com/tc39/proposal-bind-operator) の後継にあたる提案で、期待しているので要点をまとめる。

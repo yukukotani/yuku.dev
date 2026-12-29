@@ -1,7 +1,6 @@
 ---
 title: JavaScript に拡張メソッドを導入するプロポーザル
 publishDate: 2021-07-18
-layout: '../../../layouts/ArticleLayout.astro'
 ---
 
 この前 zenn に投稿した[型パズル記事](https://zenn.dev/yuku/articles/45bb0d6cf3da85)の文脈で Stage 1 の [Extensions](https://github.com/tc39/proposal-extensions) が気になっていて、[tc39_study](https://web-study.connpass.com/event/213676/) で誰か説明してくれるやろと思ってたけど取り上げられなかったので、内容とステータスを調べてまとめる。
