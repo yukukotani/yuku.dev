@@ -8,7 +8,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: 'prism',
     processor: unified({
-      remarkPlugins: ['remark-gfm', 'remark-math'],
+      remarkPlugins: ['remark-math'],
       rehypePlugins: ['rehype-katex', ['rehype-external-links', { rel: ['noopener'], target: '_blank' }]],
     }),
   },

@@ -1,7 +1,6 @@
 import { FunctionalComponent, h } from 'preact';
 import { useMemo } from 'preact/hooks';
 import styles from './ArticleListItem.module.css';
-import { format } from 'date-fns';
 import { Article } from '../models/Article';
 import { ZennIcon } from './ZennIcon';
 import { NoteIcon } from './NoteIcon';
@@ -13,7 +12,7 @@ type Props = {
 
 export const ArticleListItem: FunctionalComponent<Props> = ({ article }) => {
   const formattedDate = useMemo(() => {
-    return format(new Date(article.publishDate), 'yyyy-MM-dd');
+    return new Date(article.publishDate).toISOString().slice(0, 10);
   }, [article]);
   const isExternal = useMemo(() => article.source !== 'internal', []);
 

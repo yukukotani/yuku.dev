@@ -1,5 +1,3 @@
-import fetch from 'node-fetch';
-import { parseISO } from 'date-fns';
 import type { Article } from '../models/Article';
 
 export async function fetchSpeakerDeckArticles(): Promise<Article[]> {

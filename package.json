@@ -16,15 +16,11 @@
     "oxfmt": "^0.84.0"
   },
   "dependencies": {
-    "date-fns": "^4.4.0",
     "katex": "catalog:",
-    "node-fetch": "^3.3.2",
     "preact": "^11.3.0",
     "rehype-external-links": "^3.0.0",
     "rehype-katex": "^7.0.1",
-    "remark-gfm": "^4.0.1",
-    "remark-math": "^6.0.0",
-    "sharp": "^0.35.6"
+    "remark-math": "^6.0.0"
   },
   "volta": {
     "node": "24.22.1"

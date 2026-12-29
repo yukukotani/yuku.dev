@@ -1,7 +1,6 @@
 import { FunctionalComponent, h } from 'preact';
 import { useMemo } from 'preact/hooks';
 import styles from './ArticleSection.module.css';
-import { format } from 'date-fns';
 
 type Props = {
   title: string;
@@ -10,7 +9,7 @@ type Props = {
 
 export const ArticleSection: FunctionalComponent<Props> = ({ title, publishDate, children }) => {
   const formattedDate = useMemo(() => {
-    return format(new Date(publishDate), 'yyyy-MM-dd');
+    return new Date(publishDate).toISOString().slice(0, 10);
   }, [publishDate]);
   return (
     <article>
