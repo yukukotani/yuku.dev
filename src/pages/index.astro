@@ -2,18 +2,21 @@
 // Component Imports
 import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
-import ArticleList from '../components/ArticleList.astro';
+import TimelineSection from '../components/TimelineSection.astro';
+import Footer from '../components/Footer.astro';
 import { getInternalArticles } from '../libs/internalArticles';
 import { fetchYukuZennArticles, fetchUbieZennArticles } from '../libs/fetchZennArticles';
-import Footer from '../components/Footer.astro';
 import { fetchNoteArticles } from '../libs/fetchNoteArticles';
 import { fetchSpeakerDeckArticles } from '../libs/fetchSpeakerDeckArticles';
+import { buildTimeline } from '../libs/timeline';
 
-const internalArticles = getInternalArticles();
-const yukuZennArticles = await fetchYukuZennArticles();
-const ubieZennArticles = await fetchUbieZennArticles();
-const noteArticles = await fetchNoteArticles();
-const speakerDeckArticles = await fetchSpeakerDeckArticles();
+const timeline = buildTimeline([
+  ...getInternalArticles(),
+  ...(await fetchYukuZennArticles()),
+  ...(await fetchUbieZennArticles()),
+  ...(await fetchNoteArticles()),
+  ...(await fetchSpeakerDeckArticles()),
+]);
 ---
 
 <html lang="ja">
@@ -24,15 +27,9 @@ const speakerDeckArticles = await fetchSpeakerDeckArticles();
   <body>
     <BlogHeader />
     <main>
-      <ArticleList
-        articles={[
-          ...internalArticles,
-          ...yukuZennArticles,
-          ...ubieZennArticles,
-          ...noteArticles,
-          ...speakerDeckArticles,
-        ]}
-      />
+      {timeline.map((year) => (
+        <TimelineSection {...year} />
+      ))}
     </main>
     <Footer />
   </body>
