@@ -44,7 +44,11 @@ const icons = { internal: undefined, zenn: ZennIcon, note: NoteIcon, speakerdeck
             class={styles.item}
           >
             <time datetime={date} class={styles.date}>
-              {date.slice(5)}
+              {publishDate.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                timeZone: 'UTC',
+              })}
             </time>
             <span class={styles.title}>{title}</span>
             {Icon && <Icon class={styles.icon} />}

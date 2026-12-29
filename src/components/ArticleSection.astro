@@ -12,12 +12,19 @@ type Props = {
 };
 
 const { title, publishDate, previous, next } = Astro.props;
-const formattedDate = new Date(publishDate).toISOString().slice(0, 10);
+const date = new Date(publishDate);
+const isoDate = date.toISOString().slice(0, 10);
+const displayDate = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
 <article class={styles.article}>
   <p class={styles.date}>
-    <time datetime={formattedDate}>{formattedDate}</time>
+    <time datetime={isoDate}>{displayDate}</time>
   </p>
   <h1 class={styles.title}>{title}</h1>
   <div class={prose.prose}>
