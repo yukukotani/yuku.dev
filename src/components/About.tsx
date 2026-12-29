@@ -1,5 +1,5 @@
 import { FunctionalComponent, h } from 'preact';
-import styles from './About.module.scss';
+import styles from './About.module.css';
 
 export const About: FunctionalComponent = () => {
   return (

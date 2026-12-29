@@ -1,6 +1,6 @@
 import { FunctionalComponent, h } from 'preact';
 import { useMemo } from 'preact/hooks';
-import styles from './ArticleSection.module.scss';
+import styles from './ArticleSection.module.css';
 import { format } from 'date-fns';
 
 type Props = {

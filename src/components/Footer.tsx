@@ -1,5 +1,5 @@
 import { FunctionalComponent, h } from 'preact';
-import styles from './Footer.module.scss';
+import styles from './Footer.module.css';
 
 type Props = {
   hideProfile?: boolean;

@@ -1,6 +1,6 @@
 import { FunctionalComponent, h } from 'preact';
 import { useMemo } from 'preact/hooks';
-import styles from './ArticleListItem.module.scss';
+import styles from './ArticleListItem.module.css';
 import { format } from 'date-fns';
 import { Article } from '../models/Article';
 import { ZennIcon } from './ZennIcon';

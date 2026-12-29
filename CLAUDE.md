@@ -34,7 +34,7 @@ pnpm format       # oxfmtでコード整形
 - **記事の統合**: `src/pages/index.astro`で全ソースの記事を取得し、日付順にソート
 - **日付ベースURL**: 内部記事は `/articles/YYYY-MM-DD/slug` 形式
 - **Content Collections**: 微分積分ノート (`src/content/calculus-2024/`) はAstroのContent Collections機能を使用
-- **スタイリング**: CSS Modules (`*.module.scss`) でコンポーネントごとにスコープ化
+- **スタイリング**: CSS Modules (`*.module.css`) でコンポーネントごとにスコープ化
 
 ### Markdown拡張
 

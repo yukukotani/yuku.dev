@@ -13,8 +13,7 @@
     "@astrojs/preact": "^6.1.7",
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.3",
-    "oxfmt": "^0.84.0",
-    "sass": "^2.3.0"
+    "oxfmt": "^0.84.0"
   },
   "dependencies": {
     "date-fns": "^4.4.0",
