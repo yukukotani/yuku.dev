@@ -49,6 +49,8 @@
 
 .title {
   padding-right: 16px;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
   transition: color 0.15s;
 }
 
