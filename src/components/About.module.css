@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 14px 22px;
+  column-gap: 22px;
   margin-bottom: 56px;
 }
 
@@ -19,28 +19,6 @@
 .email {
   margin-top: 2px;
   color: var(--color-gray);
-}
-
-.links {
-  display: flex;
-  grid-column: 1 / -1;
-  margin-left: -12px;
-}
-.links a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--color-gray);
-  transition: color 0.15s;
-}
-.links a:hover {
-  color: var(--color-link);
-}
-
-.icon {
-  width: 20px;
-  height: 20px;
 }
 
 .heading {

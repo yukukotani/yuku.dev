@@ -3,36 +3,25 @@
 }
 
 .title {
+  margin: 6px 0 48px;
   font-size: 30px;
 }
 
 .date {
-  margin: 14px 0 48px;
   color: var(--color-gray);
 }
 
 .author {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 16px;
+  column-gap: 16px;
   margin-top: 88px;
 }
 
 .name {
+  font-size: 17px;
   font-weight: 600;
-}
-
-.links {
-  display: flex;
-  gap: 16px;
-  margin-top: 2px;
-  color: var(--color-gray);
-  font-size: 14px;
-}
-.links a {
-  margin: 0 -8px;
-  padding: 6px 8px;
-  transition: color 0.15s;
 }
 
 .neighbours {
@@ -58,17 +47,14 @@
 }
 
 .name:hover,
-.links a:hover,
 .neighbours a:hover {
   color: var(--color-link);
 }
 
 @media (max-width: 760px) {
   .title {
-    font-size: 25px;
-  }
-  .date {
     margin-bottom: 36px;
+    font-size: 25px;
   }
   .neighbours {
     grid-template-columns: 1fr;

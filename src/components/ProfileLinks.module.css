@@ -1,0 +1,21 @@
+.links {
+  display: flex;
+}
+.links li {
+  flex: 0 1 40px;
+}
+.links a {
+  display: grid;
+  align-items: center;
+  height: 44px;
+  color: var(--color-gray);
+  transition: color 0.15s;
+}
+.links a:hover {
+  color: var(--color-link);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}

@@ -1,0 +1,28 @@
+---
+import GitHubIcon from './GitHubIcon.astro';
+import LinkedInIcon from './LinkedInIcon.astro';
+import NoteIcon from './NoteIcon.astro';
+import SpeakerDeckIcon from './SpeakerDeckIcon.astro';
+import XIcon from './XIcon.astro';
+import ZennIcon from './ZennIcon.astro';
+import styles from './ProfileLinks.module.css';
+
+const profiles = [
+  { url: 'https://github.com/yukukotani', Icon: GitHubIcon },
+  { url: 'https://x.com/yukukotani', Icon: XIcon },
+  { url: 'https://www.linkedin.com/in/yukukotani', Icon: LinkedInIcon },
+  { url: 'https://zenn.dev/yuku', Icon: ZennIcon },
+  { url: 'https://note.com/yukukotani', Icon: NoteIcon },
+  { url: 'https://speakerdeck.com/yukukotani', Icon: SpeakerDeckIcon },
+];
+---
+
+<ul class={styles.links}>
+  {profiles.map(({ url, Icon }) => (
+    <li>
+      <a href={url} target="_blank" rel="noopener">
+        <Icon class={styles.icon} />
+      </a>
+    </li>
+  ))}
+</ul>

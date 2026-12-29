@@ -1,6 +1,6 @@
 ---
 import type { Article } from '../models/Article';
-import SocialLinks from './SocialLinks.astro';
+import ProfileLinks from './ProfileLinks.astro';
 import prose from '../styles/prose.module.css';
 import styles from './ArticleSection.module.css';
 
@@ -16,10 +16,10 @@ const formattedDate = new Date(publishDate).toISOString().slice(0, 10);
 ---
 
 <article class={styles.article}>
-  <h1 class={styles.title}>{title}</h1>
   <p class={styles.date}>
     <time datetime={formattedDate}>{formattedDate}</time>
   </p>
+  <h1 class={styles.title}>{title}</h1>
   <div class={prose.prose}>
     <slot />
   </div>
@@ -29,9 +29,7 @@ const formattedDate = new Date(publishDate).toISOString().slice(0, 10);
       <a href="/about" class={styles.name}>
         Yuku Kotani
       </a>
-      <div class={styles.links}>
-        <SocialLinks />
-      </div>
+      <ProfileLinks />
     </div>
   </aside>
   {(previous || next) && (
