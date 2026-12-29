@@ -1,4 +1,4 @@
-import { Article } from '../models/Article';
+import type { Article } from '../models/Article';
 
 export async function fetchNoteArticles(): Promise<readonly Article[]> {
   const res = await fetch('https://note.com/api/v2/creators/yukukotani/contents?kind=note');

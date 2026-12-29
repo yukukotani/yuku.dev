@@ -1,8 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
-import type { InferGetStaticParamsType, InferGetStaticPropsType, GetStaticPaths } from 'astro';
+import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-type Params = InferGetStaticParamsType<typeof getStaticPaths>;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 export const getStaticPaths = (async () => {
   const entries = await getCollection('calculus-2024');
