@@ -21,24 +21,53 @@
   color: var(--color-gray);
 }
 
-.heading {
-  margin-bottom: 10px;
-  font-size: 19px;
+.career li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  column-gap: 40px;
+  align-items: baseline;
+  padding-bottom: 24px;
 }
-
-.job {
+.career li::before,
+.career li:not(:last-child)::after {
+  position: absolute;
+  left: 120px;
+  content: '';
+}
+.career li::before {
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--color-link);
+}
+.career li:not(:last-child)::after {
+  top: 22px;
+  bottom: -5px;
+  width: 1px;
+  background: var(--color-line);
+}
+.career p {
   font-size: 17px;
 }
-.job a {
+.career a {
   color: var(--color-link);
 }
-.job a:hover {
+.career a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
+.period {
+  white-space: nowrap;
+  color: var(--color-gray);
+  font-size: 14px;
+}
+
 .role {
-  margin-left: 12px;
+  display: block;
   color: var(--color-gray);
   font-size: 13px;
 }
@@ -47,6 +76,13 @@
   .profile {
     column-gap: 18px;
     margin-bottom: 44px;
+  }
+  .career li {
+    column-gap: 28px;
+  }
+  .career li::before,
+  .career li:not(:last-child)::after {
+    left: 118px;
   }
   .photo {
     width: 80px;

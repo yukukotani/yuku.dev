@@ -1,6 +1,12 @@
 ---
 import ProfileLinks from './ProfileLinks.astro';
 import styles from './About.module.css';
+
+const career = [
+  { period: '2019 – Present', name: 'Ubie, Inc.', url: 'https://ubie.app', role: 'CTO' },
+  { period: '2019 – 2025', name: 'Univ. of Tsukuba', role: "Bachelor's in Computer Science" },
+  { period: '2018 – 2019', name: 'Everforth', role: 'Freelance Software Engineer' },
+];
 ---
 
 <article>
@@ -12,11 +18,21 @@ import styles from './About.module.css';
       <ProfileLinks />
     </div>
   </div>
-  <h2 class={styles.heading}>仕事</h2>
-  <p class={styles.job}>
-    <a href="https://ubie.app" target="_blank" rel="noopener">
-      Ubie, Inc.
-    </a>
-    <span class={styles.role}>CTO</span>
-  </p>
+  <ol class={styles.career} aria-label="経歴">
+    {career.map(({ period, name, url, role }) => (
+      <li>
+        <span class={styles.period}>{period}</span>
+        <p>
+          {url ? (
+            <a href={url} target="_blank" rel="noopener">
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+          <span class={styles.role}>{role}</span>
+        </p>
+      </li>
+    ))}
+  </ol>
 </article>
