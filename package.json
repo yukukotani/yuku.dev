@@ -2,6 +2,7 @@
   "name": "yuku.dev",
   "version": "0.0.1",
   "private": true,
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -25,9 +26,6 @@
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.35.6"
-  },
-  "engines": {
-    "node": "24.x"
   },
   "volta": {
     "node": "24.22.1"
