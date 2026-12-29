@@ -1,57 +1,44 @@
 ---
-import prose from '../styles/prose.module.css';
+import GitHubIcon from './GitHubIcon.astro';
+import LinkedInIcon from './LinkedInIcon.astro';
+import NoteIcon from './NoteIcon.astro';
+import SpeakerDeckIcon from './SpeakerDeckIcon.astro';
+import XIcon from './XIcon.astro';
+import ZennIcon from './ZennIcon.astro';
 import styles from './About.module.css';
+
+const profiles = [
+  { url: 'https://github.com/yukukotani', Icon: GitHubIcon },
+  { url: 'https://x.com/yukukotani', Icon: XIcon },
+  { url: 'https://www.linkedin.com/in/yukukotani', Icon: LinkedInIcon },
+  { url: 'https://zenn.dev/yuku', Icon: ZennIcon },
+  { url: 'https://note.com/yukukotani', Icon: NoteIcon },
+  { url: 'https://speakerdeck.com/yukukotani', Icon: SpeakerDeckIcon },
+];
 ---
 
-<article class={styles.article}>
-  <h1>About me</h1>
-  <div class={styles.icons}>
-    <picture>
-      <source type="image/webp" srcset="/icon.webp" />
-      <img src="/icon.png" alt="yuku's icon" />
-    </picture>
-    <picture>
-      <source type="image/webp" srcset="/yuku.webp" />
-      <img src="/yuku.png" alt="yuku's icon" />
-    </picture>
-  </div>
-  <div class={prose.prose}>
-    <h4>名前</h4>
-    <span>小谷 優空 / Yuku Kotani</span>
-    <h4>連絡先</h4>
-    <ul>
-      <li>
-        Twitter:{' '}
-        <a href="https://twitter.com/yukukotani" target="_blank" rel="noopener">
-          @yukukotani
-        </a>
-      </li>
-      <li>
-        GitHub:{' '}
-        <a href="https://github.com/yukukotani" target="_blank" rel="noopener">
-          @yukukotani
-        </a>
-      </li>
-      <li>Email: yukukotani[at]gmail.com</li>
-    </ul>
-    <h4>仕事・所属</h4>
-    <ul>
-      <li>
-        <span>CTO at Ubie, Inc.</span>
-        <ul>
-          <li>
-            <a href="https://ubie.app" target="_blank" rel="noopener">
-              症状検索エンジン「ユビー」
-            </a>
-          </li>
-          <li>
-            <a href="https://ubiehealth.com" target="_blank" rel="noopener">
-              Ubie AI Symptom Checker
-            </a>
-          </li>
-        </ul>
-      </li>
-      <li>Technical Adviser at SALESCORE, Inc.</li>
+<article>
+  <div class={styles.profile}>
+    <img src="/yuku.webp" alt="Yuku Kotaniの写真" width="320" height="320" class={styles.photo} />
+    <div>
+      <h1 class={styles.name}>Yuku Kotani</h1>
+      <p class={styles.email}>yukukotani[at]gmail.com</p>
+    </div>
+    <ul class={styles.links}>
+      {profiles.map(({ url, Icon }) => (
+        <li>
+          <a href={url} target="_blank" rel="noopener">
+            <Icon class={styles.icon} />
+          </a>
+        </li>
+      ))}
     </ul>
   </div>
+  <h2 class={styles.heading}>仕事</h2>
+  <p class={styles.job}>
+    <a href="https://ubie.app" target="_blank" rel="noopener">
+      Ubie, Inc.
+    </a>
+    <span class={styles.role}>CTO</span>
+  </p>
 </article>

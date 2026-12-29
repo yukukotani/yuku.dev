@@ -1,16 +1,80 @@
-.article {
-  max-width: 680px;
-  margin: 0 auto;
+.profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px 22px;
+  margin-bottom: 56px;
 }
 
-.icons {
-  display: flex;
-  gap: 16px;
-  margin: 24px 0;
+.photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
 }
-.icons img {
-  width: 128px;
-  height: 128px;
-  border-radius: 64px;
-  object-fit: cover;
+
+.name {
+  font-size: 26px;
+}
+
+.email {
+  margin-top: 2px;
+  color: var(--color-gray);
+}
+
+.links {
+  display: flex;
+  grid-column: 1 / -1;
+  margin-left: -12px;
+}
+.links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-gray);
+  transition: color 0.15s;
+}
+.links a:hover {
+  color: var(--color-link);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.heading {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.job {
+  font-size: 17px;
+}
+.job a {
+  color: var(--color-link);
+}
+.job a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.role {
+  margin-left: 12px;
+  color: var(--color-gray);
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .profile {
+    column-gap: 18px;
+    margin-bottom: 44px;
+  }
+  .photo {
+    width: 80px;
+    height: 80px;
+  }
+  .name {
+    font-size: 24px;
+  }
 }
