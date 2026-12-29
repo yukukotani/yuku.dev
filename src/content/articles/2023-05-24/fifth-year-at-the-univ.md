@@ -2,7 +2,6 @@
 title: Ubieに入って5年目、未だ大学は卒業できていません
 description: 留年とUbie
 publishDate: 2023-05-24
-layout: '../../../layouts/ArticleLayout.astro'
 ogImage: https://yuku.dev/articles/2023-05-24/gpt.png
 ---
 

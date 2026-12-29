@@ -1,15 +1,20 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import type { Article } from '../models/Article';
 import BaseHead from '../components/BaseHead.astro';
 import BlogHeader from '../components/BlogHeader.astro';
 import ArticleSection from '../components/ArticleSection.astro';
 import Footer from '../components/Footer.astro';
-import { getNeighbours } from '../libs/internalArticles';
 import 'katex/dist/katex.min.css';
 
-const { content } = Astro.props;
+type Props = {
+  content: CollectionEntry<'articles' | 'calculus-2024'>['data'];
+  previous?: Article;
+  next?: Article;
+};
 
-const { title, publishDate, url, ogImage, description } = content;
-const { previous, next } = getNeighbours(url);
+const { content, previous, next } = Astro.props;
+const { title, publishDate, ogImage, description } = content;
 ---
 
 <html lang="ja">

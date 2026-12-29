@@ -17,11 +17,10 @@ pnpm format       # oxfmtでコード整形
 
 ### 記事ソース
 
-1. **内部記事** (`src/pages/articles/YYYY-MM-DD/*.md`)
-   - Markdownファイルで直接管理
-   - frontmatter必須: `title`, `description`, `publishDate`
+1. **内部記事** (`src/content/articles/YYYY-MM-DD/*.md`)
+   - Content Collectionsで管理。frontmatterは `src/content.config.ts` のスキーマで検証し、違反するとビルドが失敗する
    - 1年の振り返り記事は `retrospective: true` を付ける。写真があれば `cover`（3:2の画像パス）と `coverAlt` も指定する
-   - ArticleLayoutでレンダリング
+   - `src/pages/articles/[...slug].astro` がArticleLayoutでレンダリング
 
 2. **Zenn記事** (外部API)
    - 個人記事: `fetchYukuZennArticles()` - yukukotaniアカウントの記事
@@ -39,7 +38,7 @@ pnpm format       # oxfmtでコード整形
 - **記事の統合**: `src/pages/index.astro`で全ソースの記事を取得し、`src/libs/timeline.ts` の `buildTimeline()` で年ごとにまとめる
 - **内部記事の一覧**: `src/libs/internalArticles.ts` をトップ、RSS、前後の記事リンクで共有する
 - **日付ベースURL**: 内部記事は `/articles/YYYY-MM-DD/slug` 形式
-- **Content Collections**: 微分積分ノート (`src/content/calculus-2024/`) はAstroのContent Collections機能を使用
+- **微分積分ノート**: `src/content/calculus-2024/` も内部記事と同じくContent Collectionsで管理する。トップとRSSには載せない
 - **スタイリング**: CSS Modules (`*.module.css`) でコンポーネントごとにスコープ化。記事本文のスタイルは `src/styles/prose.module.css`
 
 ### Markdown拡張

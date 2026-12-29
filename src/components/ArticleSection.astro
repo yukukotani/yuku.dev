@@ -6,15 +6,14 @@ import styles from './ArticleSection.module.css';
 
 type Props = {
   title: string;
-  publishDate: string;
+  publishDate: Date;
   previous?: Article;
   next?: Article;
 };
 
 const { title, publishDate, previous, next } = Astro.props;
-const date = new Date(publishDate);
-const isoDate = date.toISOString().slice(0, 10);
-const displayDate = date.toLocaleDateString('en-US', {
+const isoDate = publishDate.toISOString().slice(0, 10);
+const displayDate = publishDate.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'short',
   day: 'numeric',

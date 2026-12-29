@@ -1,7 +1,6 @@
 ---
 title: Ubie がスタートアップだからこそ OSS に寄付をする理由
 publishDate: 2021-05-26
-layout: '../../../layouts/ArticleLayout.astro'
 ogImage: https://yuku.dev/articles/2021-05-26/babel.jpg
 ---
 
