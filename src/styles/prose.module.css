@@ -1,0 +1,135 @@
+.prose {
+  font-size: 16px;
+  line-height: 1.95;
+}
+.prose > * + * {
+  margin-top: 1.5em;
+}
+
+.prose h2 {
+  margin-top: 2.75em;
+  font-size: 22px;
+}
+.prose h3 {
+  margin-top: 2.25em;
+  font-size: 17px;
+}
+.prose h4 {
+  margin-top: 2em;
+}
+.prose :is(h2, h3, h4) + * {
+  margin-top: 0.8em;
+}
+
+.prose a {
+  color: var(--color-link);
+  text-decoration: underline 1px color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.15s;
+}
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li::marker {
+  color: var(--color-gray);
+}
+
+.prose img {
+  width: auto;
+  max-height: 640px;
+  border-radius: 4px;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.prose blockquote {
+  padding-left: 1.25em;
+  border-left: 2px solid var(--color-line);
+  color: #555;
+}
+.prose blockquote > * + * {
+  margin-top: 1em;
+}
+
+.prose code {
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: var(--color-code-bg);
+  font:
+    0.875em ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.prose pre {
+  overflow: auto;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--color-code-bg);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+}
+
+.prose table {
+  display: block;
+  overflow: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.prose :is(th, td) {
+  padding: 8px 24px 8px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.prose th:not([align]) {
+  text-align: left;
+}
+
+.prose :global(.katex-display) {
+  overflow: auto hidden;
+  padding-block: 4px;
+}
+
+.prose :global(.token.comment) {
+  color: #767676;
+}
+.prose :global(.token:is(.keyword, .operator)) {
+  color: #a0361f;
+}
+.prose :global(.token.string) {
+  color: #2f6b3a;
+}
+.prose :global(.token:is(.function, .class-name)) {
+  color: #0b5cad;
+}
+.prose :global(.token:is(.number, .boolean)) {
+  color: #8a5a00;
+}
+
+@media (max-width: 760px) {
+  .prose p:has(> img:only-child) {
+    margin-inline: -20px;
+  }
+  .prose p > img:only-child {
+    width: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+}

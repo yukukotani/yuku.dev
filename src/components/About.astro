@@ -1,22 +1,21 @@
 ---
+import prose from '../styles/prose.module.css';
 import styles from './About.module.css';
 ---
 
-<article>
-  <div>
-    <h1 class={styles.title}>About me</h1>
-  </div>
+<article class={styles.article}>
+  <h1>About me</h1>
   <div class={styles.icons}>
     <picture>
       <source type="image/webp" srcset="/icon.webp" />
-      <img src="/icon.png" class="icon" alt="yuku's icon" />
+      <img src="/icon.png" alt="yuku's icon" />
     </picture>
     <picture>
       <source type="image/webp" srcset="/yuku.webp" />
-      <img src="/yuku.png" class="icon" alt="yuku's icon" />
+      <img src="/yuku.png" alt="yuku's icon" />
     </picture>
   </div>
-  <div class={styles['markdown-body']}>
+  <div class={prose.prose}>
     <h4>名前</h4>
     <span>小谷 優空 / Yuku Kotani</span>
     <h4>連絡先</h4>

@@ -1,36 +1,5 @@
 .footer {
-  padding-top: 32px;
-  display: flex;
-  flex-direction: column;
-}
-.footer .profile {
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-}
-.footer .profile .icon {
-  object-fit: cover;
-  height: 64px;
-  width: 64px;
-  border-radius: 50%;
-  margin-right: 20px;
-}
-.footer .profile .name {
-  font-weight: bold;
-}
-.footer .profile .description {
+  padding: 56px 0 112px;
+  color: var(--color-gray);
   font-size: 12px;
-}
-.footer .links {
-  padding-top: 16px;
-  text-align: center;
-  font-size: 14px;
-}
-.footer .links > a {
-  margin: 0 4px;
-}
-.footer .note {
-  text-align: center;
-  font-size: 12px;
-  padding: 8px 0px 16px;
 }
