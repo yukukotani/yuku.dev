@@ -1,12 +1,3 @@
 {
-  "compilerOptions": {
-    "module": "ESNext",
-    "target": "ESNext",
-    "strict": true,
-    "moduleResolution": "node",
-    "esModuleInterop": true,
-    "noEmit": true,
-    "skipLibCheck": true
-  },
-  "include": ["src"]
+  "extends": "astro/tsconfigs/strict"
 }

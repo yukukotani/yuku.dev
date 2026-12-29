@@ -1,4 +1,4 @@
-import { Article } from './../models/Article';
+import type { Article } from '../models/Article';
 
 export async function fetchYukuZennArticles(): Promise<readonly Article[]> {
   const res = await fetch('https://zenn.dev/api/articles?username=yuku&count=100&order=latest');
