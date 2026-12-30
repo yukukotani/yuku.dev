@@ -107,6 +107,7 @@
     SFMono-Regular,
     Menlo,
     monospace;
+  text-autospace: no-autospace;
 }
 .prose pre {
   overflow: auto;
