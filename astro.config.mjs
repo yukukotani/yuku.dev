@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import katex from 'katex';
+import { linkCards } from './src/libs/linkCards.ts';
 
 const renderMath = (displayMode) => (node, ctx) => {
   // `{ raw }` would be re-parsed as Markdown, which strips the backslashes in the TeX source
@@ -53,7 +54,7 @@ export default defineConfig({
     processor: satteri({
       features: { math: true },
       mdastPlugins: [math],
-      hastPlugins: [figures, externalLinks],
+      hastPlugins: [figures, linkCards, externalLinks],
     }),
   },
 });
